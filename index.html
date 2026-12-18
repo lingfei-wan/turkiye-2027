@@ -64,10 +64,28 @@ details>.sun,.actions{margin-left:120px}
 @media(max-width:850px){.reserve{margin-left:0}#maplist #save27{margin-left:0}#maplist #station27{width:calc(100% - 130px);flex:1;min-width:135px}}
 @media print{.priorities{display:none}.reserve{font-size:12px;margin:4px 0;padding:5px 10px}.reserve p{margin:1px 0}}
 header b{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.postcard{display:grid;grid-template-columns:34% 1fr;align-items:center;gap:20px;overflow-wrap:anywhere}
+#maplist .photoOpen{padding:0;border:none;position:relative;overflow:hidden;cursor:zoom-in}
+.photoOpen img{display:block;width:100%;height:clamp(155px,17vw,235px);object-fit:cover}
+.photoOpen span{position:absolute;bottom:8px;right:8px;padding:3px 10px;background:#102928cc;color:white;font-size:13px;border-radius:20px}
+.photoCredit{letter-spacing:normal;display:block;font:13px/1.6 system-ui;color:#476360;overflow-wrap:anywhere}
+.photoCredit a{color:inherit;text-decoration:underline}
+#gallery27{background:#102524;color:#fffcf4;width:min(850px,95vw);max-height:94dvh;border:0;border-radius:16px;padding:16px;box-sizing:border-box}
+#gallery27::backdrop{background:#071917db}
+#gallery27 img{display:block;width:100%;height:min(53dvh,530px);object-fit:contain;background:#091918;border-radius:8px}
+#gallery27 .photoCredit{color:#c3d6d3}
+#gallery27 p{margin:8px 0}
+#gallery27 .photoBar{display:flex;align-items:center;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+#gallery27 button{color:white;background:#254443;border:0;padding:8px 12px;border-radius:8px;min-height:44px;font-size:15px}
+#photoCount{margin-right:auto;font-size:14px}
+body:has(#gallery27[open]){overflow:hidden}
+@media(max-width:640px){.postcard{grid-template-columns:100%;gap:10px}#gallery27{padding:10px}#gallery27 img{height:min(68vw,49dvh)}#gallery27 button{padding:6px 9px}.photoOpen img{height:44vw}}
+@media print{#gallery27{display:none}}
 #version{font:600 13px/1.5 system-ui,sans-serif;letter-spacing:0;padding:1px 9px;border-radius:12px;background:#e5eee4;color:#275d51}
 @media(max-width:440px){header b{flex-direction:column;align-items:flex-start;gap:3px}header button{white-space:nowrap}}
 </style>
-<header><b>✳　TÜRKİYE　/　2027 <span id="version">v1.0.1</span></b><button onclick="window.print()">打印全部路线 ↗</button></header>
+<header><b>✳　TÜRKİYE　/　2027 <span id="version">v1.0.2</span></b><button onclick="window.print()">打印全部路线 ↗</button></header>
 <main><section>
 <svg viewBox="0 0 600 285" aria-hidden="true"><defs><g id="ball"><path fill="#b54d32" d="M-9 37C-13 24-37 12-37-11A37 37 0 0 1 37-11C37 12 13 24 9 37Z"/><path fill="#ffdb9c" d="M-6 37Q-50-39 0-48Q50-39 6 37Z"/><path fill="#d76a43" d="M-2 37Q-20-32 0-48Q20-32 2 37Z"/><path d="M-7 39L-5 50H5L7 39Z" fill="#4a3930"/></g></defs>
 <circle cx="414" cy="139" r="104" fill="#f3be78"/><path fill="#d2ac91" d="M0 285L139 185 178 199 296 108 369 166 410 147 467 192 600 108V285Z"/><path fill="#fff3db" d="M216 169L296 108 358 157 307 135 283 152 283 134Z"/><path fill="#b57151" d="M0 285Q72 197 203 226L382 187 600 240V285Z"/>
@@ -81,12 +99,16 @@ header b{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 <p class="note">长途天数按预计纯驾驶时间上限达到 6 小时计算。四条路线均未进入土伊边境省份。地区冲突仍可能影响空域和航班。东南线另涉及土叙边境，英国外交部建议避免进入距叙利亚边境 10 公里以内区域。请核对实际行车路线及最新领事提醒。</p>
 <div id="atlas">
 <h2>自驾路线图</h2>
-<p class="note">选择一条路线单独看，或开启叠加后任选路线。点击站点读一句当地推荐，再查看对应日期，拖动平移，放大可见更多地名。</p>
+<p class="note">选择一条路线单独看，或开启叠加后任选路线。点击站点看实景照片和当地推荐，再查看对应日期，拖动平移，放大可见更多地名。</p>
 <div id="mc"><button id="allmap">四线同图</button><div id="options27"></div><label><input type="checkbox" id="multi27"> 叠加</label></div>
 <div id="frame27"><svg xmlns="http://www.w3.org/2000/svg" id="map27" aria-label="土耳其自驾路线图" tabindex="0"></svg>
 <div id="zoom27"><button aria-label="放大地图">＋</button><button aria-label="缩小地图">−</button><button>全览</button></div>
 </div>
-<div id="maplist"><select id="station27" aria-label="按行程顺序查找站点"></select><div id="info27" aria-live="polite"></div><button id="save27">下载路线图 ↓</button></div>
+<div id="maplist"><select id="station27" aria-label="按行程顺序查找站点"></select><div id="info27" aria-live="polite"></div><button id="album27">站点相册</button><button id="save27">下载路线图 ↓</button></div>
+<dialog id="gallery27" aria-labelledby="photoTitle">
+<div class="photoBar"><span id="photoCount"></span><button id="photoPrev">← 上一站</button><button id="photoNext">下一站 →</button><button id="photoClose" aria-label="关闭相册" autofocus>✕</button></div>
+<div aria-live="polite"><img id="photoLarge" alt=""><p><b id="photoTitle"></b></p><p id="photoText"></p><small class="photoCredit"></small></div>
+</dialog>
 <button id="stages27" aria-expanded="false" aria-controls="stage27">按日查看途经站点 ＋</button><div id="stage27" hidden></div><p class="note">城市间行程示意，伊斯坦布尔市内乘公共交通，图中自驾线从机场起止，市内换乘不画线。重叠路段以交替色线表示。冬季道路及边境管制请另查，勿用图中线路导航。东南线仅供比较，建议暂缓，尤其不要直接沿尚勒乌尔法至马尔丁的示意线行驶。</p>
 <div class="note">底图 Natural Earth　·　路线 OSRM　·　<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div>
 </div>
@@ -439,6 +461,39 @@ function draw(){
  for(const [k,x,y] of [['黑　海',5300,-4400],['地 中 海',2300,6400],['爱 琴 海',-5100,2400]])put(k,...proj([x,y]),true)
  map.innerHTML=out+labels+dots
 }
+// File, subject, credit, Commons source, license and terms.
+const photos={"伊斯坦布尔": ["photos/00.jpg", "海峡两岸的城市天际线", "Hunanuk", "https://commons.wikimedia.org/wiki/File:Historical_peninsula_and_modern_skyline_of_Istanbul.jpg", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/deed.en"], "埃迪尔内": ["photos/01.jpg", "塞利米耶清真寺", "rob Stoeltje from loenen, netherlands", "https://commons.wikimedia.org/wiki/File:Selimiye_Mosque_(15051985908)_(cropped).jpg", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0"], "加里波利": ["photos/02.jpg", "港口与船只", "Aziz Akbiyik", "https://commons.wikimedia.org/wiki/File:Gelibolu_-_panoramio_(12).jpg", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0"], "恰纳卡莱": ["photos/03.jpg", "俯瞰海峡岸线", "Myamya", "https://commons.wikimedia.org/wiki/File:Havadan_cnk.jpg", "Public domain", "https://creativecommons.org/publicdomain/mark/1.0/"], "特洛伊": ["photos/04.jpg", "遗址入口的特洛伊木马", "Jorge Láscar from Australia", "https://commons.wikimedia.org/wiki/File:Troy_(and_a_trojan_horse)_(8709942456).jpg", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0"], "阿索斯": ["photos/05.jpg", "雅典娜神庙石柱", "Sonnyhill", "https://commons.wikimedia.org/wiki/File:Assos-Tempel.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], "艾瓦勒克": ["photos/06.jpg", "红瓦老城", "Esther Lee", "https://commons.wikimedia.org/wiki/File:Ayval%C4%B1k,_Turkey.jpg", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0"], "琼达岛": ["photos/07.jpg", "岛上村落与海湾", "Maurice Flesier", "https://commons.wikimedia.org/wiki/File:Nam%C4%B1k_Kemal,_Cunda_Island.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], "贝尔加马": ["photos/08.jpg", "帕加马卫城", "Adam Jones from Kelowna, BC, Canada", "https://commons.wikimedia.org/wiki/File:Acropolis_-_Bergama_(Pergamon)_-_Turkey_-_10_(5747249729).jpg", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0"], "伊兹密尔": ["photos/09.jpg", "科纳克钟楼", "User:Sailko", "https://commons.wikimedia.org/wiki/File:Izmir_square_clock_tower.jpg", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0"], "切什梅": ["photos/10.jpg", "游艇港", "Irfan Parlar", "https://commons.wikimedia.org/wiki/File:Cesme_Marina.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], "阿拉恰特": ["photos/11.jpg", "花荫下的石板街", "Write it Right UAE", "https://commons.wikimedia.org/wiki/File:Alacati_Streets.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], "以弗所": ["photos/12.jpg", "塞尔苏斯图书馆", "Benh LIEU SONG", "https://commons.wikimedia.org/wiki/File:Ephesus_Celsus_Library_Fa%C3%A7ade.jpg", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0"], "希林杰": ["photos/13.jpg", "山间红瓦村庄", "Cheyrek", "https://commons.wikimedia.org/wiki/File:Sirince_Overview_2012.jpg", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0"], "塞尔丘克": ["photos/14.jpg", "阿亚苏鲁克城堡", "Dosseman", "https://commons.wikimedia.org/wiki/File:Sel%C3%A7uk_Castle_-_approach_from_basilica_in_2011_3316.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], "棉花堡": ["photos/15.jpg", "白色钙华梯田", "Biologg", "https://commons.wikimedia.org/wiki/File:Pamukkale,_Denizli_2026_68.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], "萨利赫利": ["photos/16.jpg", "附近的萨第斯古城浴场", "Carole Raddato from FRANKFURT, Germany", "https://commons.wikimedia.org/wiki/File:The_Bath-Gymnasium_complex_at_Sardis,_late_2nd_-_early_3rd_century_AD,_Sardis,_Turkey_(17098680002).jpg", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0"], "阿克希萨尔": ["photos/17.jpg", "推雅推喇遗址石柱", "Pragdon", "https://commons.wikimedia.org/wiki/File:Columns_of_Thiatira.jpg", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/deed.en"], "布尔萨": ["photos/18.jpg", "大清真寺", "Beñat Irasuegi", "https://commons.wikimedia.org/wiki/File:71_Bursa_la_Grande_Moschea_(Edited).jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], "费特希耶": ["photos/19.jpg", "海湾与群山", "Alexander Annenkov from Moscow, Russia", "https://commons.wikimedia.org/wiki/File:Fethiye_Town_in_Daylight_(cropped).jpg", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0"], "厄吕代尼兹": ["photos/20.jpg", "蓝色潟湖", "Andrzej Szkopiński", "https://commons.wikimedia.org/wiki/File:Paragliding_view_oludeniz_-_panoramio_(2).jpg", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0"], "卡亚柯伊": ["photos/21.jpg", "山坡上的石屋遗迹", "Wikitestaccountlogin", "https://commons.wikimedia.org/wiki/File:Kayak%C3%B6y_Turkey.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], "蝴蝶谷": ["photos/22.jpg", "峡谷尽头的海滩", "faktor1komma5 /by Claus P. Heibel", "https://commons.wikimedia.org/wiki/File:Kelebekler_Vadisi_(1).jpg", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0"], "克桑托斯": ["photos/23.jpg", "古剧场", "Bjørn Christian Tørrissen", "https://commons.wikimedia.org/wiki/File:Xanthos_Roman_Theatre_2019.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], "帕塔拉": ["photos/24.jpg", "古城遗迹", "William Neuheisel from DC, US", "https://commons.wikimedia.org/wiki/File:Patara_Ruins_(7023429755).jpg", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0"], "卡尔坎": ["photos/25.jpg", "山海之间的港湾", "Cooty16", "https://commons.wikimedia.org/wiki/File:Kalkan_01.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], "卡什": ["photos/26.jpg", "临海小镇", "Luc Coekaerts", "https://commons.wikimedia.org/wiki/File:View_Kas.jpg", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/deed.en"], "凯科瓦": ["photos/27.jpg", "岛屿与卡勒柯伊海岸", "Bjørn Christian Tørrissen", "https://commons.wikimedia.org/wiki/File:Kekova_island_and_Kalekoey_village.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], "米拉": ["photos/28.jpg", "古剧场看台", "Ingo Mehling", "https://commons.wikimedia.org/wiki/File:Myra_theatre.jpg", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0"], "安塔利亚": ["photos/29.jpg", "孔亚阿勒特海滩", "Esginmurat", "https://commons.wikimedia.org/wiki/File:Falezlerden_Antalya_Konyaalt%C4%B1_Plaj%C4%B1na_do%C4%9Fru_bir_g%C3%B6r%C3%BCn%C3%BCm.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], "阿斯潘多斯": ["photos/30.jpg", "古罗马剧场", "Dosseman", "https://commons.wikimedia.org/wiki/File:Aspendos_Theatre_0611.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], "托罗斯山脉": ["photos/31.jpg", "阿拉达山群雪峰", "Zeynel Cebeci", "https://commons.wikimedia.org/wiki/File:Demirkazik_Crest_of_Aladag_Mountains_in_Nigde_Turkey.jpg", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"], "科尼亚": ["photos/32.jpg", "梅夫拉那博物馆夜景", "Emad Nemati", "https://commons.wikimedia.org/wiki/File:Maulana_Jelaledin_Muhammad_Rumi_in_konya.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], "苏丹驿站": ["photos/33.jpg", "商队旅馆石门", "Christian1311", "https://commons.wikimedia.org/wiki/File:Sultan_Han%C4%B1_Kervansaray;_Nordseite.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], "卡帕多奇亚": ["photos/34.jpg", "热气球与岩谷", "Arian Zwegers from Brussels, Belgium", "https://commons.wikimedia.org/wiki/File:Cappadocia_balloon_trip,_Ortahisar_Castle_(11893715185).jpg", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0"], "阿瓦诺斯": ["photos/35.jpg", "红河桥畔", "Ludovic Courtès", "https://commons.wikimedia.org/wiki/File:Cappadoce-Avanos.jpg", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0"], "代林库尤": ["photos/36.jpg", "地下城石窟", "© Nevit Dilmen", "https://commons.wikimedia.org/wiki/File:Derinkuyu_Underground_City_9910_Nevit.jpg", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0"], "图兹湖": ["photos/37.jpg", "盐湖落日", "halisyalcinkaya", "https://commons.wikimedia.org/wiki/File:Ankara_Tuz_G%C3%B6l%C3%BC_-_panoramio.jpg", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0"], "安卡拉": ["photos/38.jpg", "山顶城堡", "Bernard Gagnon", "https://commons.wikimedia.org/wiki/File:Ankara_Castle.jpg", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0"], "博卢": ["photos/39.jpg", "格尔居克湖畔木屋", "Mehtapcelik", "https://commons.wikimedia.org/wiki/File:TAB%C4%B0ATIN_KALB%C4%B0_BOLU_G%C3%96LC%C3%9CK_TAB%C4%B0AT_PARKI.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], "番红花城": ["photos/40.jpg", "奥斯曼老城", "Ray Swi-hymn", "https://commons.wikimedia.org/wiki/File:20180107_Safranbolu_1945_(39101010504).jpg", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0"], "约吕克村": ["photos/41.jpg", "木构民居与村巷", "Tevfik Teker", "https://commons.wikimedia.org/wiki/File:Y%C3%B6r%C3%BCk_K%C3%B6y%C3%BC.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], "阿马斯拉": ["photos/42.jpg", "半岛暮色", "Jorge Franganillo", "https://commons.wikimedia.org/wiki/File:Amasra_(9310207038).jpg", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0"], "卡斯塔莫努": ["photos/43.jpg", "山城全景", "Bertramz", "https://commons.wikimedia.org/wiki/File:Kastamonu1.jpg", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0"], "锡诺普": ["photos/44.jpg", "伸向黑海的半岛", "Bjørn Christian Tørrissen", "https://commons.wikimedia.org/wiki/File:Sinop_Overview_2009.JPG", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0"], "赫姆西洛斯湾": ["photos/45.jpg", "松林间的海湾", "Nedim Ardoğa", "https://commons.wikimedia.org/wiki/File:Hamsilos_Bay.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], "萨姆松": ["photos/46.jpg", "班德尔马号博物馆船", "Cobija", "https://commons.wikimedia.org/wiki/File:Band%C4%B1rma_Vapuru_M%C3%BCzesi_ve_Mill%C3%AE_Kurtulu%C5%9F_An%C4%B1t%C4%B1_(2).JPG", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/deed.en"], "奥尔杜": ["photos/47.jpg", "山巅俯瞰黑海", "Ahmet Gürsakal", "https://commons.wikimedia.org/wiki/File:Ordu,_Turkey.JPG", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0"], "吉雷松": ["photos/48.jpg", "城堡山下的海岸", "Mkadioglu2020", "https://commons.wikimedia.org/wiki/File:Giresun_Kalesinden_Giresun-Do%C4%9Fu_Taraf%C4%B1.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], "特拉布宗": ["photos/49.jpg", "圣索菲亚教堂", "Sasha India", "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_(Trabzon,_Turkey)_(27813329644).jpg", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0"], "苏美拉修道院": ["photos/50.jpg", "峭壁上的修道院", "Bjørn Christian Tørrissen", "https://commons.wikimedia.org/wiki/File:Sumela_From_Across_Valley.JPG", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0"], "乌宗湖": ["photos/51.jpg", "山间长湖", "Ozbakanelwan", "https://commons.wikimedia.org/wiki/File:Uzung%C3%B6l,_Trabzon.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], "里泽": ["photos/52.jpg", "群山环抱的滨海城", "DDohler", "https://commons.wikimedia.org/wiki/File:Panorama_of_Rize.jpg", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0"], "恰姆勒赫姆欣": ["photos/53.jpg", "河谷街景", "RamiPat", "https://commons.wikimedia.org/wiki/File:%C3%87aml%C4%B1hem%C5%9Fin-01Apr2025-01.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], "申尤瓦村": ["photos/54.jpg", "石拱桥", "Onur capıt", "https://commons.wikimedia.org/wiki/File:%C5%9Eenyuva_K%C3%B6pr%C3%BCs%C3%BC.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], "兹尔城堡": ["photos/55.jpg", "山脊上的堡垒", "Hamdigumus", "https://commons.wikimedia.org/wiki/File:Zilkale,_%C3%87aml%C4%B1hem%C5%9Fin_(cropped).jpg", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/deed.en"], "阿伊德尔高原": ["photos/56.jpg", "高原草地与木屋", "Dr. Zeynel Cebeci", "https://commons.wikimedia.org/wiki/File:Ayder_Yaylasi_@_Rize-Turkey.JPG", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"], "阿马西亚": ["photos/57.jpg", "绿河两岸", "Ahmtzngn34", "https://commons.wikimedia.org/wiki/File:Ye%C5%9Fil%C4%B1rmak2.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], "哈图沙": ["photos/58.jpg", "赫梯狮子门", "Carole Raddato from FRANKFURT, Germany", "https://commons.wikimedia.org/wiki/File:Lion_Gate,_Hattusa_13_(cropped).jpg", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0"], "埃斯基谢希尔": ["photos/59.jpg", "波尔苏克河桥", "Zeynel Cebeci", "https://commons.wikimedia.org/wiki/File:Bridge_over_Porsuk,_Eski%C5%9Fehir_01_(cropped).jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], "阿菲永": ["photos/60.jpg", "城堡岩峰", "Ingeborg Simon", "https://commons.wikimedia.org/wiki/File:Burgberg_Afyonkarahisar_01.jpg", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0"], "加济安泰普": ["photos/61.jpg", "古堡与城墙", "Klaus-Peter Simon", "https://commons.wikimedia.org/wiki/File:AntepKale2_(cropped).jpg", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0"], "哈尔费蒂": ["photos/62.jpg", "幼发拉底河畔", "Bernard Gagnon", "https://commons.wikimedia.org/wiki/File:Halfeti_on_the_Euphrates.jpg", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0"], "尚勒乌尔法": ["photos/63.jpg", "圣鱼池与连拱廊", "Anadolu", "https://commons.wikimedia.org/wiki/File:Bal%C4%B1kl%C4%B1g%C3%B6l_Urfa2.jpg", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0"], "哥贝克力石阵": ["photos/64.jpg", "史前石阵遗址", "Teomancimit", "https://commons.wikimedia.org/wiki/File:G%C3%B6bekli_Tepe,_Urfa.jpg", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0"], "马尔丁": ["photos/65.jpg", "古城石穹顶", "Doron", "https://commons.wikimedia.org/wiki/File:MardinSultanIsaDomes.jpg", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"], "迪亚巴克尔": ["photos/66.jpg", "玄武岩城墙", "R Prazeres", "https://commons.wikimedia.org/wiki/File:Diyarbakir_city_walls_DSCF9385.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], "卡赫塔": ["photos/67.jpg", "附近的塞维鲁古桥", "Damien Halleux Radermecker from Brussels, Belgium", "https://commons.wikimedia.org/wiki/File:Portuguese_Bridge_(Severan_Bridge)2.jpg", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0"], "马拉蒂亚": ["photos/68.jpg", "阿尔斯兰特佩石狮", "Zeynel Cebeci", "https://commons.wikimedia.org/wiki/File:Hittite_lions,_Arslantepe_01.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], "凯塞里": ["photos/69.jpg", "埃尔吉耶斯雪山", "Carole Raddato from FRANKFURT, Germany", "https://commons.wikimedia.org/wiki/File:Mount_Erciyes_(Argaeus),_Turkey_(31870998063).jpg", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0"], "IST 机场": ["photos/70.jpg", "伊斯坦布尔机场全景", "Kulttuurinavigaattori", "https://commons.wikimedia.org/wiki/File:%C4%B0stanbul_Yeni_Havaliman%C4%B1_airport_Dec_2019.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], "SAW 机场": ["photos/71.jpg", "萨比哈·格克琴机场出发大厅", "Gnesener1900", "https://commons.wikimedia.org/wiki/File:SAW_Departures_level.JPG", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0"]}
+const gallery=$('gallery27')
+let photoIndex=0
+function showPhoto(k,img,credit){
+ const [file,subject,author,source,license,terms]=photos[k]
+ img.alt=k+' · '+subject
+ img.src=file
+ function link(label,url){
+  const a=document.createElement('a')
+  a.href=url;a.textContent=label;a.target='_blank';a.rel='noopener noreferrer'
+  return a
+ }
+ credit.replaceChildren(subject+'　·　',link(author,source),'　·　',link(license,terms))
+}
+function browsePhoto(index){
+ photoIndex=(index+order.length)%order.length
+ const k=order[photoIndex]
+ $('photoCount').textContent=(photoIndex+1)+' / '+order.length
+ $('photoTitle').textContent=k
+ $('photoText').textContent=promos[k]
+ showPhoto(k,$('photoLarge'),gallery.querySelector('small'))
+ if(!gallery.open)gallery.showModal()
+ gallery.scrollTop=0
+}
+$('album27').onclick=()=>browsePhoto(stop?order.indexOf(stop):0)
+$('photoClose').onclick=()=>gallery.close()
+$('photoPrev').onclick=()=>browsePhoto(photoIndex-1)
+$('photoNext').onclick=()=>browsePhoto(photoIndex+1)
+gallery.onkeydown=e=>{
+ if(e.key==='ArrowRight')browsePhoto(photoIndex+1)
+ if(e.key==='ArrowLeft')browsePhoto(photoIndex-1)
+}
 function pick(k,focus=false){
  stop=k;sel.value=k;info.replaceChildren()
  if(k){
@@ -447,7 +502,14 @@ function pick(k,focus=false){
   card.className='postcard'
   const head=document.createElement('b'),blurb=document.createElement('p')
   head.textContent=k;blurb.textContent=promos[k]
-  card.append(head,blurb);info.append(card)
+  const open=document.createElement('button'),copy=document.createElement('div'),credit=document.createElement('small')
+  open.className='photoOpen'
+  open.innerHTML='<img alt=""><span>查看大图 ↗</span>'
+  open.onclick=()=>browsePhoto(order.indexOf(k))
+  credit.className='photoCredit'
+  showPhoto(k,open.firstChild,credit)
+  copy.append(head,blurb,credit)
+  card.append(open,copy);info.append(card)
 
   active.forEach(i=>trips[i].forEach((list,j)=>{
    if(!list.includes(k))return
@@ -458,7 +520,7 @@ function pick(k,focus=false){
    info.append(b)
   }))
   if(map.getBoundingClientRect().top<innerHeight && map.getBoundingClientRect().bottom>0 && card.getBoundingClientRect().bottom>innerHeight)card.scrollIntoView({block:'nearest'})
- }else info.textContent='选择站点查看推荐与行程'
+ }else info.textContent='选择站点查看照片、推荐与行程'
  draw()
 }
 function update(){
