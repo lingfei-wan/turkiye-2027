@@ -63,8 +63,11 @@ details>.sun,.actions{margin-left:120px}
 .postcard{width:100%;color:#214345}.postcard b{font-size:19px}
 @media(max-width:850px){.reserve{margin-left:0}#maplist #save27{margin-left:0}#maplist #station27{width:calc(100% - 130px);flex:1;min-width:135px}}
 @media print{.priorities{display:none}.reserve{font-size:12px;margin:4px 0;padding:5px 10px}.reserve p{margin:1px 0}}
+header b{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#version{font:600 13px/1.5 system-ui,sans-serif;letter-spacing:0;padding:1px 9px;border-radius:12px;background:#e5eee4;color:#275d51}
+@media(max-width:440px){header b{flex-direction:column;align-items:flex-start;gap:3px}header button{white-space:nowrap}}
 </style>
-<header><b>✳　TÜRKİYE　/　2027</b><button onclick="window.print()">打印全部路线 ↗</button></header>
+<header><b>✳　TÜRKİYE　/　2027 <span id="version">v1.0.1</span></b><button onclick="window.print()">打印全部路线 ↗</button></header>
 <main><section>
 <svg viewBox="0 0 600 285" aria-hidden="true"><defs><g id="ball"><path fill="#b54d32" d="M-9 37C-13 24-37 12-37-11A37 37 0 0 1 37-11C37 12 13 24 9 37Z"/><path fill="#ffdb9c" d="M-6 37Q-50-39 0-48Q50-39 6 37Z"/><path fill="#d76a43" d="M-2 37Q-20-32 0-48Q20-32 2 37Z"/><path d="M-7 39L-5 50H5L7 39Z" fill="#4a3930"/></g></defs>
 <circle cx="414" cy="139" r="104" fill="#f3be78"/><path fill="#d2ac91" d="M0 285L139 185 178 199 296 108 369 166 410 147 467 192 600 108V285Z"/><path fill="#fff3db" d="M216 169L296 108 358 157 307 135 283 152 283 134Z"/><path fill="#b57151" d="M0 285Q72 197 203 226L382 187 600 240V285Z"/>
